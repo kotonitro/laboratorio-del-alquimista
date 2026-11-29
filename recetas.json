@@ -1,0 +1,776 @@
+{
+  "config": {
+    "ms_por_vuelta": 10000,
+    "orden_sacos": "seleccion",
+    "esperas": {
+      "abrir_ingredientes": 2000,
+      "bajar_lista": 150,
+      "seleccionar": 300,
+      "confirmar_ingredientes": 3500,
+      "mirar": 400,
+      "verter_liquido": 5000,
+      "coger": 1500,
+      "echar_caldero": 3000,
+      "poner_mortero": 2500,
+      "mantener_moler": 2000,
+      "moler": 6000,
+      "verter_mortero": 4000,
+      "coger_frasco": 2500,
+      "subir_caldero": 2500,
+      "destilar": 8000,
+      "mantener_verter": 3000,
+      "verter_frasco": 5000,
+      "cartel": 4000,
+      "reiniciar_vista": 1200
+    },
+    "reiniciar_vista": true,
+    "reiniciar_tras": [
+      "base",
+      "al_caldero",
+      "al_mortero",
+      "verter_mortero",
+      "hervir",
+      "hervir_con_fuelle"
+    ]
+  },
+
+  "teclas": {
+    "inventario": "i",
+    "lista_abajo": "s",
+    "lista_arriba": "w",
+    "seleccionar": "e",
+    "confirmar": "x",
+    "accion": "e",
+    "caldero": "x",
+    "fuelle": "q",
+    "volver": "r",
+    "salir": "esc"
+  },
+
+  "bases": {
+    "Agua": {
+      "vista": "agua"
+    },
+    "Vino": {
+      "vista": "vino"
+    },
+    "Aguardiente": {
+      "vista": "aguardiente"
+    },
+    "Aceite": {
+      "vista": "aceite"
+    }
+  },
+
+  "ingredientes": {
+    "Ajenjo": {
+      "juego": "Ajenjo seco"
+    },
+    "Amanita muscaria": {
+      "juego": "Amanita muscaria seca"
+    },
+    "Amapola": {
+      "juego": "Amapola seca"
+    },
+    "Azufre": {
+      "juego": "Azufre",
+      "lugar": "otro"
+    },
+    "Belladona": {
+      "juego": "Belladona seca"
+    },
+    "Beleño": {
+      "juego": "Beleño seco"
+    },
+    "Caléndula": {
+      "juego": "Caléndula seca"
+    },
+    "Carbón": {
+      "juego": "Carbón",
+      "lugar": "otro"
+    },
+    "Carbón lixiviado": {
+      "juego": "Carbón lixiviado",
+      "lugar": "otro"
+    },
+    "Cardo": {
+      "juego": "Cardo seco"
+    },
+    "Colmillo de jabalí": {
+      "juego": "Colmillo de jabalí",
+      "lugar": "otro"
+    },
+    "Consuelda": {
+      "juego": "Consuelda seca"
+    },
+    "Diente de león": {
+      "juego": "Diente de león seco"
+    },
+    "Eufrasia": {
+      "juego": "Eufrasia seca"
+    },
+    "Hierba de San Juan": {
+      "juego": "Hierba de San Juan seca"
+    },
+    "Hojas de saúco": {
+      "juego": "Hojas de saúco secas"
+    },
+    "Jengibre": {
+      "juego": "Jengibre"
+    },
+    "Manzanilla": {
+      "juego": "Manzanilla seca"
+    },
+    "Matricaria": {
+      "juego": "Matricaria seca"
+    },
+    "Menta": {
+      "juego": "Menta seca"
+    },
+    "Ortiga": {
+      "juego": "Ortiga seca"
+    },
+    "Paris quadrifolia": {
+      "juego": "Paris quadrifolia seca"
+    },
+    "Salitre": {
+      "juego": "Salitre",
+      "lugar": "otro"
+    },
+    "Salvia": {
+      "juego": "Salvia seca"
+    },
+    "Telaraña": {
+      "juego": "Telaraña",
+      "lugar": "otro"
+    },
+    "Valeriana": {
+      "juego": "Valeriana seca"
+    }
+  },
+
+  "objetivos": [
+    "caldero",
+    "mortero",
+    "plato",
+    "alambique",
+    "frasco",
+    "agua",
+    "vino",
+    "aguardiente",
+    "aceite",
+    "saco_1",
+    "saco_2",
+    "saco_3",
+    "otro_1",
+    "otro_2",
+    "otro_3"
+  ],
+
+  "procedimientos": {
+    "abrir_ingredientes": [
+      {
+        "tipo": "abrir_lista",
+        "ms": "{t_abrir_ingredientes}"
+      }
+    ],
+    "bajar_lista": [
+      {
+        "tipo": "repetir",
+        "veces": "{veces}",
+        "pasos": [
+          {
+            "tipo": "tecla",
+            "valor": "$lista_abajo"
+          },
+          {
+            "tipo": "espera",
+            "ms": "{t_bajar_lista}"
+          }
+        ]
+      }
+    ],
+    "seleccionar": [
+      {
+        "tipo": "tecla",
+        "valor": "$seleccionar"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_seleccionar}"
+      }
+    ],
+    "confirmar_ingredientes": [
+      {
+        "tipo": "tecla",
+        "valor": "$confirmar"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_confirmar_ingredientes}"
+      }
+    ],
+    "base": [
+      {
+        "tipo": "mirar",
+        "objetivo": "{vista}",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Verter {liquido} en el caldero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_verter_liquido}"
+      }
+    ],
+    "al_caldero": [
+      {
+        "tipo": "mirar",
+        "objetivo": "{saco}",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Coger {ingrediente}"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_coger}"
+      },
+      {
+        "tipo": "mirar",
+        "objetivo": "caldero",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Echar al caldero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_echar_caldero}"
+      }
+    ],
+    "al_mortero": [
+      {
+        "tipo": "mirar",
+        "objetivo": "{saco}",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Coger {ingrediente}"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_coger}"
+      },
+      {
+        "tipo": "mirar",
+        "objetivo": "plato",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Dejar en el plato del mortero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_poner_mortero}"
+      }
+    ],
+    "moler": [
+      {
+        "tipo": "mirar",
+        "objetivo": "mortero",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "mantener",
+        "valor": "$accion",
+        "ms": "{t_mantener_moler}",
+        "todo": true,
+        "nota": "Verter y moler (mantener E en el mortero)"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_moler}"
+      }
+    ],
+    "verter_mortero": [
+      {
+        "tipo": "mirar",
+        "objetivo": "caldero",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Verter el mortero en el caldero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_verter_mortero}"
+      }
+    ],
+    "hervir": [
+      {
+        "tipo": "tecla",
+        "valor": "$caldero",
+        "marcar": true,
+        "nota": "Bajar el caldero ({vueltas} vuelta/s = {ms} ms)"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{ms}",
+        "desde_marca": true
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$caldero",
+        "nota": "Subir el caldero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_subir_caldero}"
+      }
+    ],
+    "hervir_con_fuelle": [
+      {
+        "tipo": "tecla",
+        "valor": "$caldero",
+        "marcar": true,
+        "nota": "Bajar el caldero ({vueltas} vuelta/s = {ms} ms)"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$fuelle",
+        "nota": "Fuego potente (fuelle)"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{ms}",
+        "desde_marca": true
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$caldero",
+        "nota": "Subir el caldero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_subir_caldero}"
+      }
+    ],
+    "destilar": [
+      {
+        "tipo": "mirar",
+        "objetivo": "frasco",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Coger el frasco"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_coger_frasco}"
+      },
+      {
+        "tipo": "mirar",
+        "objetivo": "alambique",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Destilar en el alambique"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_destilar}"
+      }
+    ],
+    "redoma": [
+      {
+        "tipo": "mirar",
+        "objetivo": "frasco",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "nota": "Coger el frasco"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_coger_frasco}"
+      },
+      {
+        "tipo": "mirar",
+        "objetivo": "caldero",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "mantener",
+        "valor": "$accion",
+        "ms": "{t_mantener_verter}",
+        "nota": "Mantener E para llenar el frasco"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_verter_frasco}"
+      }
+    ],
+    "moler_final": [
+      {
+        "tipo": "mirar",
+        "objetivo": "mortero",
+        "ms": "{t_mirar}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "todo": true,
+        "nota": "Verter en el mortero"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_verter_mortero}"
+      },
+      {
+        "tipo": "tecla",
+        "valor": "$accion",
+        "todo": true,
+        "nota": "Triturar (E) y esperar la animación"
+      },
+      {
+        "tipo": "espera",
+        "ms": "{t_moler}"
+      }
+    ],
+    "terminar": [
+      {
+        "tipo": "espera",
+        "ms": "{t_cartel}"
+      },
+      {
+        "tipo": "mirar",
+        "objetivo": "origen",
+        "ms": "{t_mirar}",
+        "nota": "Volver a la vista inicial"
+      }
+    ],
+    "reiniciar_vista": [
+      {
+        "tipo": "reinicio_vista",
+        "ms": "{t_reiniciar_vista}",
+        "nota": "Reiniciar la vista (abrir y cerrar I)"
+      }
+    ]
+  },
+
+  "recetas": [
+    {"nombre": "Prueba en el Bloc de notas", "descripcion": "Prueba sin el juego: abre el Bloc de notas, desmarca la simulación, pulsa Iniciar y haz clic en el Bloc durante la cuenta atrás. Debe escribir 'hola' y tres saltos de línea.", "manual": true,
+      "pasos": [
+        {"tipo": "tecla", "valor": "h"},
+        {"tipo": "tecla", "valor": "o"},
+        {"tipo": "tecla", "valor": "l"},
+        {"tipo": "tecla", "valor": "a"},
+        {"tipo": "repetir", "veces": 3, "pasos": [{"tipo": "tecla", "valor": "enter"}, {"tipo": "espera", "ms": 200}]}
+      ]},
+
+    {"nombre": "Aceite aromático (Aromatic Oil)", "descripcion": "Aceite esencial.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "caldero", "ingredientes": [["Manzanilla", 3]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Salvia", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Valeriana", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Agua del Leteo (Lethean Water)", "descripcion": "Reinicia todas las ventajas. Siempre calidad normal.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "mortero", "ingredientes": [["Ajenjo", 2]]},
+        {"tipo": "caldero", "ingredientes": [["Belladona", 1]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "caldero", "ingredientes": [["Beleño", 1]]},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Aqua Vitalis", "descripcion": "Pierdes un 50% menos de salud y el sangrado se reduce a la mitad durante 10 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "caldero", "ingredientes": [["Diente de león", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Caléndula", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Artemisa (Artemisia)", "descripcion": "+4 Fuerza y ataques/bloqueos cuestan un 25% menos de aguante durante 10 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "caldero", "ingredientes": [["Salvia", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Ajenjo", 2]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Brebaje del arquero (Bowman's Brew)", "descripcion": "+5 Puntería y un 50% menos de aguante al apuntar durante 10 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "caldero", "ingredientes": [["Eufrasia", 2]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Hierba de San Juan", 1]]},
+        {"tipo": "hervir", "vueltas": 1, "fuelle": true},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Brebaje analgésico (Painkiller)", "descripcion": "Reduce la pérdida de aguante máximo por heridas y suprime sus efectos durante 20 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "mortero", "ingredientes": [["Amapola", 3]]},
+        {"tipo": "caldero", "ingredientes": [["Caléndula", 1]]},
+        {"tipo": "hervir", "vueltas": 1, "fuelle": true},
+        {"tipo": "caldero", "ingredientes": [["Consuelda", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Canción de cuna (Lullaby)", "descripcion": "Veneno: reduce aguante, energía a 0 y percepción durante 12 horas.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "caldero", "ingredientes": [["Amapola", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "caldero", "ingredientes": [["Cardo", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Paris quadrifolia", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Decocción de caléndula (Marigold Decoction)", "descripcion": "Cura el 40% de la salud en 60 s y quita la resaca.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "caldero", "ingredientes": [["Ortiga", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Caléndula", 2]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Decocción de manzanilla (Chamomile Decoction)", "descripcion": "Dormir cura 4 veces más rápido y recupera energía el doble de rápido durante 24 horas.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Vino"},
+        {"tipo": "caldero", "ingredientes": [["Manzanilla", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Salvia", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Dedos rápidos (Quickfinger)", "descripcion": "+6 Artesanía y Latrocinio durante 40 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "caldero", "ingredientes": [["Telaraña", 1], ["Eufrasia", 2]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Valeriana", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Embrocación (Embrocation)", "descripcion": "+4 Agilidad y correr cuesta un 20% menos de aguante durante 15 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "caldero", "ingredientes": [["Amapola", 1], ["Valeriana", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Eufrasia", 1]]},
+        {"tipo": "caldero", "ingredientes": [["Colmillo de jabalí", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Esopo (Aesop)", "descripcion": "+5 Equitación y Adiestramiento, y es más fácil acercarse sigilosamente a los animales durante 24 horas.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "mortero", "ingredientes": [["Consuelda", 2]]},
+        {"tipo": "caldero", "ingredientes": [["Colmillo de jabalí", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Belladona", 1]]},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Gallo (Cockerel)", "descripcion": "+20 Energía y un 20% menos de gasto de energía durante 12 horas.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "mortero", "ingredientes": [["Menta", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "caldero", "ingredientes": [["Valeriana", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Halcón nocturno (Nighthawk)", "descripcion": "La energía baja un 50% más lento de noche y ves mejor en la oscuridad durante 20 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "mortero", "ingredientes": [["Eufrasia", 2]]},
+        {"tipo": "caldero", "ingredientes": [["Belladona", 1]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Manzanilla", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Jabón (Soap)", "descripcion": "Para lavar la ropa.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "mortero", "ingredientes": [["Cardo", 2]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "caldero", "ingredientes": [["Diente de león", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Carbón", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Licor casero (Moonshine)", "descripcion": "Alcohol.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "caldero", "ingredientes": [["Ajenjo", 2]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Menta", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Pelo del perro (Hair o' the Dog)", "descripcion": "Quita la borrachera y la resaca.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "caldero", "ingredientes": [["Salvia", 1], ["Hierba de San Juan", 1]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Menta", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Perfume de león (Lion Perfume)", "descripcion": "+7 Carisma durante 5 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "caldero", "ingredientes": [["Salvia", 2]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Menta", 2]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Perfume de Mintha (Mintha Perfume)", "descripcion": "+3 Carisma durante 30 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Vino"},
+        {"tipo": "mortero", "ingredientes": [["Diente de león", 3], ["Menta", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "caldero", "ingredientes": [["Caléndula", 1]]},
+        {"tipo": "hervir", "vueltas": 1, "fuelle": true},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Poción digestiva (Digestive Potion)", "descripcion": "+2 Vitalidad, cura la intoxicación alimentaria y reduce la nutrición en 20.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "caldero", "ingredientes": [["Cardo", 2]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Ortiga", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "mortero", "ingredientes": [["Carbón", 1]]},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Pólvora de metralla (Scattershot Powder)", "descripcion": "Munición.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "mortero", "ingredientes": [["Azufre", 1], ["Salitre", 1]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Carbón lixiviado", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "moler_final", "nota": "Verter en el mortero y moler"}
+      ]},
+
+    {"nombre": "Pólvora de perdigones (Lead Shot Gunpowder)", "descripcion": "Munición.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Agua"},
+        {"tipo": "mortero", "ingredientes": [["Azufre", 1], ["Salitre", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Carbón", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "moler_final", "nota": "Verter en el mortero y moler"}
+      ]},
+
+    {"nombre": "Sangre de ciervo (Buck's Blood)", "descripcion": "+30% de aguante y +15% de regeneración de aguante durante 40 minutos.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "mortero", "ingredientes": [["Hierba de San Juan", 1]]},
+        {"tipo": "caldero", "ingredientes": [["Consuelda", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "caldero", "ingredientes": [["Diente de león", 1]]},
+        {"tipo": "hervir", "vueltas": 1, "fuelle": true},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Schnapps salvador (Saviour Schnapps)", "descripcion": "+2 Fuerza, Agilidad y Vitalidad durante 5 minutos, recupera 20 de salud y guarda la partida.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Vino"},
+        {"tipo": "caldero", "ingredientes": [["Ortiga", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Belladona", 2]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "redoma"}
+      ]},
+
+    {"nombre": "Tónico contra la fiebre (Fever Tonic)", "descripcion": "Cura la fiebre. Siempre calidad normal.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Vino"},
+        {"tipo": "caldero", "ingredientes": [["Matricaria", 3]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Hojas de saúco", 1]]},
+        {"tipo": "caldero", "ingredientes": [["Jengibre", 2]]},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Veneno de muñequero (Dollmaker Poison)", "descripcion": "Veneno: impide correr, -4 a las armas y quita 30 de salud poco a poco.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aguardiente"},
+        {"tipo": "caldero", "ingredientes": [["Paris quadrifolia", 2]]},
+        {"tipo": "hervir", "vueltas": 3},
+        {"tipo": "mortero", "ingredientes": [["Valeriana", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Veneno de perdición (Bane Poison)", "descripcion": "Veneno: impide correr y quita 110 de salud en 30 s.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Vino"},
+        {"tipo": "caldero", "ingredientes": [["Ajenjo", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Belladona", 2]]},
+        {"tipo": "hervir", "vueltas": 1, "fuelle": true},
+        {"tipo": "caldero", "ingredientes": [["Amanita muscaria", 1]]},
+        {"tipo": "destilar"}
+      ]},
+
+    {"nombre": "Zorro (Fox)", "descripcion": "+5 Elocuencia y lees más rápido durante 24 horas.",
+      "pasos": [
+        {"tipo": "base", "liquido": "Aceite"},
+        {"tipo": "mortero", "ingredientes": [["Hierba de San Juan", 1], ["Ortiga", 1]]},
+        {"tipo": "hervir", "vueltas": 2},
+        {"tipo": "mortero", "ingredientes": [["Carbón", 1]]},
+        {"tipo": "caldero", "ingredientes": [["Belladona", 1]]},
+        {"tipo": "hervir", "vueltas": 1},
+        {"tipo": "redoma"}
+      ]}
+  ]
+}

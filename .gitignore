@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datos personales de cada jugador (los crea la app)
+inventario.json
+vistas.json
+tiempos.json
+error.log
+
+# Sistema / editores
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
